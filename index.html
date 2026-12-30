@@ -80,6 +80,66 @@ function showTimes(){
 }
 </script>
  <script src="bus_route.js"></script>
+ <style>
+    .bus-route-box { max-width: 700px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); direction: rtl; font-family: Tahoma, sans-serif; color: #2d3748; }
+    .bus-route-box h2 { text-align: center; margin-bottom: 8px; }
+    .bus-route-box .bus-info { text-align: center; color: #4a5568; margin-bottom: 15px; font-weight: bold; }
+    .bus-route-box table { width: 100%; border-collapse: collapse; }
+    .bus-route-box th, .bus-route-box td { padding: 10px; text-align: right; border-bottom: 1px solid #e2e8f0; }
+    .bus-route-box th { background-color: #3182ce; color: #fff; }
+    .bus-route-box tr:nth-child(even) { background-color: #f7fafc; }
+</style>
+
+<div class="bus-route-box">
+    <h2>مسار حافلة تبسة</h2>
+    <div class="bus-info">مدة الرحلة: 45 دقيقة | التوقيت: 06:30 - 18:00 | الكمية: 5</div>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>المحطة</th>
+                <th>التوقيت</th>
+                <th>الكمية</th>
+            </tr>
+        </thead>
+        <tbody id="route-table"></tbody>
+    </table>
+</div>
+
+<script>
+    const busRoute = [
+        { station: "الموقف الرئيسي (انطلاق وعودة)", time: "06:30 - 18:00", quantity: "5" },
+        { station: "سبيطار الولادة", time: "06:30 - 18:00", quantity: "5" },
+        { station: "التكوين المهني", time: "06:30 - 18:00", quantity: "5" },
+        { station: "محطة سونالغاز القديمة", time: "06:30 - 18:00", quantity: "5" },
+        { station: "معهد الشيخاني", time: "06:30 - 18:00", quantity: "5" },
+        { station: "رومبوا الجرف (الحجرة)", time: "06:30 - 18:00", quantity: "5" },
+        { station: "دي دي إس وزارة الصحة", time: "06:30 - 18:00", quantity: "5" },
+        { station: "جامع الحسن", time: "06:30 - 18:00", quantity: "5" },
+        { station: "جبانة ترفانة", time: "06:30 - 18:00", quantity: "5" },
+        { station: "محطة العمارات A", time: "06:30 - 18:00", quantity: "5" },
+        { station: "الابتدائية", time: "06:30 - 18:00", quantity: "5" },
+        { station: "اليرجونس", time: "06:30 - 18:00", quantity: "5" },
+        { station: "عدل", time: "06:30 - 18:00", quantity: "5" },
+        { station: "عدل 2", time: "06:30 - 18:00", quantity: "5" },
+        { station: "عمارات F", time: "06:30 - 18:00", quantity: "5" },
+        { station: "محطة G", time: "06:30 - 18:00", quantity: "5" },
+        { station: "الموقف الرئيسي (عودة)", time: "06:30 - 18:00", quantity: "5" }
+    ];
+
+    const tableBody = document.getElementById("route-table");
+    busRoute.forEach((item, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${item.station}</td>
+            <td>${item.time}</td>
+            <td>${item.quantity}</td>
+        `;
+        tableBody.appendChild(row);
+    });
+</script>
+
 </body>
 </html>
 
