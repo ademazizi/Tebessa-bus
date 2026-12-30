@@ -1,0 +1,81 @@
+<head>
+<meta ch0arset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النقل لولاية تبسة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial,sans-serif}
+body{background:#0d2b4e url('zellige.jpg');background-size:200px;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:420px;min-height:100vh;background:rgba(255,255,255,.93);display:flex;flex-direction:column}
+.screen{display:none;flex:1;padding:16px;flex-direction:column;gap:14px}
+.screen.active{display:flex}
+header{background:#1565a8;color:#fff;text-align:center;padding:14px 10px}
+header small{display:block;font-size:12px;opacity:.9;margin-top:4px}
+.hero{width:100%;height:170px;object-fit:cover;border-radius:14px}
+.btn{background:#1565a8;color:#fff;border:0;border-radius:12px;padding:14px;font-size:17px;cursor:pointer}
+.btn.alt{background:#c8892b}
+select{width:100%;padding:13px;font-size:16px;border-radius:10px;border:2px solid #1565a8}
+label{font-weight:bold;color:#0d2b4e}
+.card{background:#fff;border:2px solid #1565a8;border-radius:14px;padding:14px;text-align:center}
+.big{font-size:40px;color:#c8892b;font-weight:bold}
+nav{display:flex;background:#0d2b4e}
+nav button{flex:1;background:none;border:0;color:#fff;padding:13px 4px;font-size:14px;cursor:pointer}
+nav button.on{background:#c8892b}
+footer{text-align:center;font-size:12px;padding:8px;color:#0d2b4e}
+.back{background:#888}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<b>النقل لولاية تبسة</b>
+<small>شركة النقل الحضري والشبه الحضري تبسة</small>
+</header>
+
+<section class="screen active" id="home">
+<img class="hero" src="tebessa.jpg" alt="تبسة">
+<img class="hero" src="bus.jpg" alt="حافلة">
+<p style="text-align:center">اعرف وقتاش توصل الحافلة لمحطتك ولا تنتظر طويلا</p>
+<button class="btn" onclick="go('route')">من أين إلى أين</button>
+<button class="btn alt" onclick="go('times')">توقيت الحافلات وعددها</button>
+</section>
+
+<section class="screen" id="route">
+<h3>من أين إلى أين</h3>
+<label>من</label>
+<select id="from"><option>داخل المدينة - المحطة 1</option><option>داخل المدينة - المحطة 2</option><option>البلديات - المحطة 1</option></select>
+<label>إلى</label>
+<select id="to"><option>داخل المدينة - المحطة 2</option><option>داخل المدينة - المحطة 1</option><option>البلديات - المحطة 1</option></select>
+<button class="btn" onclick="showTimes()">ابحث</button>
+<button class="btn back" onclick="go('home')">رجوع</button>
+</section>
+
+<section class="screen" id="times">
+<h3>توقيت الحافلات وعددها</h3>
+<div class="card"><div>الحافلة القادمة بعد</div><div class="big" id="min">7 دقائق</div></div>
+<div class="card"><div>عدد الحافلات على الخط</div><div class="big" id="cnt">4</div></div>
+<p style="text-align:center;font-size:13px">الأماكن والتوقيتات تجريبية وسنضيف الحقيقية لاحقا</p>
+<button class="btn back" onclick="go('home')">رجوع</button>
+</section>
+
+<nav>
+<button id="n-home" class="on" onclick="go('home')">الرئيسية</button>
+<button id="n-route" onclick="go('route')">المسار</button>
+<button id="n-times" onclick="go('times')">التوقيت</button>
+</nav>
+<footer>By Adem</footer>
+</div>
+<script>
+function go(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));
+ document.getElementById('n-'+id).classList.add('on');
+}
+function showTimes(){
+ document.getElementById('min').textContent=(3+Math.floor(Math.random()*12))+' دقائق';
+ document.getElementById('cnt').textContent=2+Math.floor(Math.random()*5);
+ go('times');
+}
+</script>
+</body>
+</html>
